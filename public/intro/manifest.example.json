@@ -1,0 +1,17 @@
+{
+  "frames": [
+    {"id":"passport-cover","desktop":"/intro/01-passport-cover.webp"},
+    {"id":"open-passport-airplane","desktop":"/intro/02-open-passport-airplane.webp"},
+    {"id":"airplane-toward-earth","desktop":"/intro/03-airplane-toward-earth.webp"},
+    {"id":"cabin-window","desktop":"/intro/04-cabin-window.webp"},
+    {"id":"earth-in-space","desktop":"/intro/05-earth-in-space.webp"},
+    {"id":"great-wall-of-china","desktop":"/intro/06-great-wall-of-china.webp"},
+    {"id":"petra","desktop":"/intro/07-petra.webp"},
+    {"id":"colosseum","desktop":"/intro/08-colosseum.webp"},
+    {"id":"chichen-itza","desktop":"/intro/09-chichen-itza.webp"},
+    {"id":"machu-picchu","desktop":"/intro/10-machu-picchu.webp"},
+    {"id":"taj-mahal","desktop":"/intro/11-taj-mahal.webp"},
+    {"id":"christ-the-redeemer","desktop":"/intro/12-christ-the-redeemer.webp"},
+    {"id":"final-global-journey","desktop":"/intro/13-final-global-journey.webp"}
+  ]
+}

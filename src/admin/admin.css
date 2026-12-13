@@ -1,0 +1,38 @@
+.admin-surface{min-height:100vh;background:#0a1019}
+.admin-header{min-height:67px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.admin-title{padding-block:38px 26px}.admin-title .display{font-size:clamp(41px,6vw,76px);margin:11px 0}.admin-title .notice{margin-top:12px}
+.admin-shell{width:min(calc(100% - 2 * var(--gutter)),var(--shell));margin:0 auto;display:grid;grid-template-columns:205px minmax(0,1fr);gap:clamp(17px,3.1vw,46px);align-items:start;padding-bottom:62px}
+.admin-nav{display:grid;gap:0;border:1px solid var(--line);background:#0c131e}
+.admin-nav button{display:flex;gap:10px;align-items:center;min-height:45px;padding:7px 11px;text-align:left;color:var(--muted);font-size:12px;border:0;border-left:1px solid transparent;white-space:nowrap}
+.admin-nav button:hover,.admin-nav button[aria-current]{background:#d8b7820d;color:var(--gold-light);border-left-color:var(--gold)}
+.admin-nav svg{width:16px;height:16px;stroke-width:1.65}
+.admin-main{min-width:0;display:grid;gap:14px;border-top:1px solid var(--gold-line);padding-top:19px}
+.admin-main h2{font:600 clamp(28px,4vw,39px)/1.03 var(--serif)}
+.admin-main h3{font:600 24px/1.05 var(--serif)}
+.admin-surface .button-sm{min-height:38px;padding-inline:11px;font-size:9px;gap:7px}
+.editor-heading{display:flex;align-items:center;justify-content:space-between;gap:12px 21px;flex-wrap:wrap}
+.editor-heading p{margin-top:5px}
+.admin-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px 18px}
+.admin-stats>div{border-top:1px solid var(--gold-line);padding:13px 0 12px}
+.admin-stats dt,.admin-data-grid dt{font-size:10px;font-weight:700;color:var(--muted);letter-spacing:.04em}
+.admin-stats dd{font:500 42px/1.1 var(--serif);color:var(--gold-light);margin:5px 0 0}
+.admin-overview-split{display:grid;grid-template-columns:1.16fr 1fr;gap:24px;margin-top:8px}
+.admin-edit-grid{display:grid;grid-template-columns:minmax(150px,.72fr) minmax(0,2fr);gap:clamp(17px,3vw,44px);align-items:start;margin-top:12px}
+.admin-record-list{display:grid;border-top:1px solid var(--line);max-height:610px;overflow:auto}
+.admin-record-list button{display:flex;align-items:center;justify-content:space-between;text-align:left;gap:11px;padding:10px 6px;min-height:44px;border-bottom:1px solid var(--line);color:var(--cream);font-size:12px}
+.admin-record-list button:hover,.admin-record-list button.active{color:var(--gold);background:#d8b78209}
+.admin-edit-grid .form-panel,.content-editor{padding-top:16px;gap:17px}
+.editor-detail{border:1px solid var(--line);background:#121b2756}
+.editor-detail>summary{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 12px;cursor:pointer;font-size:12px;font-weight:750;list-style:none}
+.editor-detail>summary::-webkit-details-marker{display:none}
+.editor-detail>summary::after{content:"+";font-weight:600;color:var(--gold);font-size:15px;margin-left:auto}
+.editor-detail[open]>summary::after{content:"-"}
+.editor-inner{padding:11px 14px 15px;border-top:1px solid var(--line);min-width:0}
+.editor-group{border-top:1px solid var(--line);padding-top:11px}
+.admin-filters{display:flex;flex-wrap:wrap;gap:8px 11px;align-items:end;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.admin-filters .field{flex:1 1 140px}.admin-filters .search-field{flex:1.5 1 170px}.admin-filters .button{min-height:44px}
+.admin-pager{display:flex;align-items:center;justify-content:space-between;gap:8px}.admin-pager .icon-button{height:32px;width:32px}.admin-pager p{margin-right:8px}
+.admin-data-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:7px 15px}.admin-data-grid dd{font-size:12px;margin:0;overflow-wrap:anywhere}
+.note-line{border-bottom:1px solid var(--line);padding-bottom:8px;overflow-wrap:anywhere}.note-line p{white-space:pre-wrap}
+@media(max-width:900px){.admin-shell{grid-template-columns:1fr}.admin-nav{display:flex;overflow-x:auto}.admin-nav button{border-left:0;border-bottom:1px solid transparent}.admin-nav button:hover,.admin-nav button[aria-current]{border-bottom-color:var(--gold)}.admin-main{padding-top:12px}}
+@media(max-width:605px){.admin-edit-grid,.admin-overview-split{grid-template-columns:1fr}.admin-record-list{max-height:226px}.admin-record-list button{padding-inline:8px}.admin-header .public-site-link{display:none}.admin-title{padding-top:25px}}

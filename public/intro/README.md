@@ -1,0 +1,10 @@
+# Provide the exact brand sequence
+
+No uploaded reference images were present in the implementation workspace. Playback is intentionally disabled by the empty manifest. Nothing in `public/images/` is substituted for a reference frame.
+
+1. Convert an approved copy of each supplied image to WebP, ideally at most 1920 px wide. Keep the uploaded order and protect the passport and cabin brand details. Add optional mobile copies of the same frames (ideally 960 to 1152 px wide), not new scenes.
+2. Copy `manifest.example.json` to `manifest.json` and set the local paths. The 13 `id` values must match the example in order; every path must be distinct and directly under `/intro/`. Add `"mobile": "/intro/01-passport-cover-mobile.webp"` or its equivalent to any frame if a mobile copy exists.
+3. Rebuild and test the sequence on a supported desktop and phone. Verify any subject cropping and the timing of the passport hinge and cabin-window move against the original art. The Three.js stage animates a textured cover plane and camera; it cannot independently articulate objects missing from the supplied frame or reconstruct a physical passport or airplane from an unsegmented composite.
+4. The intro auto-plays only once per browser session, on Home. It has a Skip Intro button and can be replayed from the footer. Reduced-motion users and browsers without WebGL are not auto-enrolled.
+
+The interactive globe is separate. Place the supplied model under `public/geo/` and set `VITE_EARTH_GLB` and, if available, `VITE_EARTH_GLB_MOBILE` to its local paths. Models should be centered or boundable, Y-up, with the equator in XZ and the prime meridian on +X. Use the yaw option to correct longitude and verify the supplied model against the country boundaries before publishing. When no model is configured, the site uses its local Earth textures.

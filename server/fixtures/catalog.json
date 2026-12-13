@@ -1,0 +1,531 @@
+{
+  "countries": [
+    {
+      "name": "Canada",
+      "slug": "canada",
+      "code": "ca",
+      "geoId": "124",
+      "region": "North America",
+      "latitude": 56,
+      "longitude": -106,
+      "image": "/images/canada.webp",
+      "imageAlt": "Moraine Lake in the Canadian Rockies",
+      "intro": "From the Rocky Mountains to vibrant Toronto neighborhoods, Canada offers striking landscapes and memorable city escapes for holidays and family visits.",
+      "officialUrl": "https://www.canada.ca/en/services/immigration-citizenship.html",
+      "featured": true,
+      "published": true,
+      "visas": [
+        {
+          "key": "tourist",
+          "label": "Tourist",
+          "overview": "For holidays, sightseeing and eligible personal visits.",
+          "eligibility": "Check whether your nationality, itinerary and planned length of stay require a visa, travel authorization or neither.",
+          "officialUrl": "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada.html",
+          "published": true,
+          "documents": [
+            "Review the official visitor checklist against your itinerary.",
+            "Confirm the personalized document checklist with the issuing authority before submitting anything."
+          ],
+          "steps": [
+            "Confirm the relevant route with the official authority.",
+            "Prepare the evidence on your personalized checklist.",
+            "Follow official submission instructions and respond to any requests from the authority."
+          ],
+          "processingText": "",
+          "processingSource": "",
+          "verifiedAt": ""
+        }
+      ]
+    },
+    {
+      "name": "United Kingdom",
+      "slug": "united-kingdom",
+      "code": "gb",
+      "geoId": "826",
+      "region": "Europe",
+      "latitude": 54.7,
+      "longitude": -3.2,
+      "image": "/images/united-kingdom.webp",
+      "imageAlt": "Westminster and Big Ben at dusk, London",
+      "intro": "Discover the historic landmarks and lively neighborhoods of London, alongside landscapes beyond the city. Start with official visitor guidance for a trip to the United Kingdom.",
+      "officialUrl": "https://www.gov.uk/browse/visas-immigration",
+      "featured": true,
+      "published": true,
+      "visas": [
+        {
+          "key": "tourist",
+          "label": "Tourist",
+          "overview": "For holidays, sightseeing and eligible personal visits.",
+          "eligibility": "Check whether your nationality, itinerary and planned length of stay require a visa, travel authorization or neither.",
+          "officialUrl": "https://www.gov.uk/standard-visitor",
+          "published": true,
+          "documents": [
+            "Review the official visitor checklist against your itinerary.",
+            "Confirm the personalized document checklist with the issuing authority before submitting anything."
+          ],
+          "steps": [
+            "Confirm the relevant route with the official authority.",
+            "Prepare the evidence on your personalized checklist.",
+            "Follow official submission instructions and respond to any requests from the authority."
+          ],
+          "processingText": "",
+          "processingSource": "",
+          "verifiedAt": ""
+        }
+      ]
+    },
+    {
+      "name": "Australia",
+      "slug": "australia",
+      "code": "au",
+      "geoId": "036",
+      "region": "Oceania",
+      "latitude": -25.4,
+      "longitude": 133.8,
+      "image": "/images/australia.webp",
+      "imageAlt": "Sydney Opera House seen from above",
+      "intro": "From Sydney Harbour to the Great Barrier Reef, Australia invites you to experience its cities, coastlines and wildlife. Explore official visitor guidance for your trip.",
+      "officialUrl": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing",
+      "featured": true,
+      "published": true,
+      "visas": [
+        {
+          "key": "tourist",
+          "label": "Tourist",
+          "overview": "For holidays, sightseeing and eligible personal visits.",
+          "eligibility": "Check whether your nationality, itinerary and planned length of stay require a visa, travel authorization or neither.",
+          "officialUrl": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/visitor-600",
+          "published": true,
+          "documents": [
+            "Review the official visitor checklist against your itinerary.",
+            "Confirm the personalized document checklist with the issuing authority before submitting anything."
+          ],
+          "steps": [
+            "Confirm the relevant route with the official authority.",
+            "Prepare the evidence on your personalized checklist.",
+            "Follow official submission instructions and respond to any requests from the authority."
+          ],
+          "processingText": "",
+          "processingSource": "",
+          "verifiedAt": ""
+        }
+      ]
+    },
+    {
+      "name": "France",
+      "slug": "france",
+      "code": "fr",
+      "geoId": "250",
+      "region": "Europe",
+      "latitude": 46.6,
+      "longitude": 2.4,
+      "image": "/images/france.webp",
+      "imageAlt": "The Eiffel Tower as seen from Trocadero",
+      "intro": "From Parisian boulevards to the Mediterranean coast, France offers art, architecture and experiences for every itinerary. Use official visitor guidance to plan your trip.",
+      "officialUrl": "https://france-visas.gouv.fr/en/",
+      "featured": true,
+      "published": true,
+      "visas": [
+        {
+          "key": "tourist",
+          "label": "Tourist",
+          "overview": "For holidays, sightseeing and eligible personal visits.",
+          "eligibility": "Check whether your nationality, itinerary and planned length of stay require a visa, travel authorization or neither.",
+          "officialUrl": "https://france-visas.gouv.fr/en/tourism-private-stay",
+          "published": true,
+          "documents": [
+            "Review the official visitor checklist against your itinerary.",
+            "Confirm the personalized document checklist with the issuing authority before submitting anything."
+          ],
+          "steps": [
+            "Confirm the relevant route with the official authority.",
+            "Prepare the evidence on your personalized checklist.",
+            "Follow official submission instructions and respond to any requests from the authority."
+          ],
+          "processingText": "",
+          "processingSource": "",
+          "verifiedAt": ""
+        }
+      ]
+    },
+    {
+      "name": "Thailand",
+      "slug": "thailand",
+      "code": "th",
+      "geoId": "764",
+      "region": "Asia",
+      "latitude": 15.87,
+      "longitude": 100.99,
+      "image": "https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=900&h=1150&q=78",
+      "imageAlt": "Ornate Thai temple complex in Bangkok",
+      "intro": "Discover the temples, island landscapes and lively food culture of Thailand. Begin your holiday planning with official visitor visa guidance.",
+      "officialUrl": "https://www.thaievisa.go.th/",
+      "featured": true,
+      "published": true,
+      "visas": [
+        {
+          "key": "tourist",
+          "label": "Tourist",
+          "overview": "For holidays, sightseeing and eligible personal visits.",
+          "eligibility": "Check whether your nationality, itinerary and planned length of stay require a visa, travel authorization or neither.",
+          "officialUrl": "https://www.thaievisa.go.th/",
+          "published": true,
+          "documents": ["Review the official visitor checklist against your itinerary.", "Confirm the personalized document checklist with the issuing authority before submitting anything."],
+          "steps": ["Confirm the relevant route with the official authority.", "Prepare the evidence on your personalized checklist.", "Follow official submission instructions and respond to any requests from the authority."],
+          "processingText": "",
+          "processingSource": "",
+          "verifiedAt": ""
+        }
+      ]
+    },
+    {
+      "name": "Singapore",
+      "slug": "singapore",
+      "code": "sg",
+      "geoId": "702",
+      "region": "Asia",
+      "latitude": 1.35,
+      "longitude": 103.82,
+      "image": "https://images.unsplash.com/photo-1525625293386-3f8f99389edd?auto=format&fit=crop&w=900&h=1150&q=78",
+      "imageAlt": "Singapore Marina Bay skyline at dusk",
+      "intro": "Explore Singapore's distinctive waterfront skyline, gardens and vibrant neighborhoods. Check the official visitor guidance before planning your stay.",
+      "officialUrl": "https://www.ica.gov.sg/enter-transit-depart/entering-singapore/visa_requirements",
+      "featured": true,
+      "published": true,
+      "visas": [
+        {
+          "key": "tourist",
+          "label": "Tourist",
+          "overview": "For holidays, sightseeing and eligible personal visits.",
+          "eligibility": "Check whether your nationality, itinerary and planned length of stay require a visa, travel authorization or neither.",
+          "officialUrl": "https://www.ica.gov.sg/enter-transit-depart/entering-singapore/visa_requirements",
+          "published": true,
+          "documents": ["Review the official visitor checklist against your itinerary.", "Confirm the personalized document checklist with the issuing authority before submitting anything."],
+          "steps": ["Confirm the relevant route with the official authority.", "Prepare the evidence on your personalized checklist.", "Follow official submission instructions and respond to any requests from the authority."],
+          "processingText": "",
+          "processingSource": "",
+          "verifiedAt": ""
+        }
+      ]
+    },
+    {
+      "name": "Malaysia",
+      "slug": "malaysia",
+      "code": "my",
+      "geoId": "458",
+      "region": "Asia",
+      "latitude": 4.21,
+      "longitude": 101.98,
+      "image": "https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&fit=crop&w=900&h=1150&q=78",
+      "imageAlt": "Kuala Lumpur skyline and Petronas Twin Towers",
+      "intro": "From Kuala Lumpur's landmark skyline to rainforests and tropical coastlines, Malaysia offers varied holiday experiences. Start with official visitor guidance.",
+      "officialUrl": "https://malaysiavisa.imi.gov.my/",
+      "featured": true,
+      "published": true,
+      "visas": [
+        {
+          "key": "tourist",
+          "label": "Tourist",
+          "overview": "For holidays, sightseeing and eligible personal visits.",
+          "eligibility": "Check whether your nationality, itinerary and planned length of stay require a visa, travel authorization or neither.",
+          "officialUrl": "https://malaysiavisa.imi.gov.my/",
+          "published": true,
+          "documents": ["Review the official visitor checklist against your itinerary.", "Confirm the personalized document checklist with the issuing authority before submitting anything."],
+          "steps": ["Confirm the relevant route with the official authority.", "Prepare the evidence on your personalized checklist.", "Follow official submission instructions and respond to any requests from the authority."],
+          "processingText": "",
+          "processingSource": "",
+          "verifiedAt": ""
+        }
+      ]
+    },
+    {
+      "name": "Vietnam",
+      "slug": "vietnam",
+      "code": "vn",
+      "geoId": "704",
+      "region": "Asia",
+      "latitude": 14.06,
+      "longitude": 108.28,
+      "image": "https://images.unsplash.com/photo-1555921015-5532091f6026?auto=format&fit=crop&w=900&h=1150&q=78",
+      "imageAlt": "Railway running through a historic street in Hanoi, Vietnam",
+      "intro": "Discover Vietnam's striking limestone bays, historic cities and rich regional cuisine. Use the official immigration portal to check visitor requirements.",
+      "officialUrl": "https://evisa.gov.vn/",
+      "featured": true,
+      "published": true,
+      "visas": [
+        {
+          "key": "tourist",
+          "label": "Tourist",
+          "overview": "For holidays, sightseeing and eligible personal visits.",
+          "eligibility": "Check whether your nationality, itinerary and planned length of stay require a visa, travel authorization or neither.",
+          "officialUrl": "https://evisa.gov.vn/",
+          "published": true,
+          "documents": ["Review the official visitor checklist against your itinerary.", "Confirm the personalized document checklist with the issuing authority before submitting anything."],
+          "steps": ["Confirm the relevant route with the official authority.", "Prepare the evidence on your personalized checklist.", "Follow official submission instructions and respond to any requests from the authority."],
+          "processingText": "",
+          "processingSource": "",
+          "verifiedAt": ""
+        }
+      ]
+    },
+    {
+      "name": "Indonesia",
+      "slug": "indonesia",
+      "code": "id",
+      "geoId": "360",
+      "region": "Asia",
+      "latitude": -0.79,
+      "longitude": 113.92,
+      "image": "https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=900&h=1150&q=78",
+      "imageAlt": "Balinese temple surrounded by tropical greenery",
+      "intro": "Experience Indonesia's island landscapes, cultural landmarks and tropical coastlines. Review current visitor information on the official immigration website.",
+      "officialUrl": "https://evisa.imigrasi.go.id/",
+      "featured": true,
+      "published": true,
+      "visas": [
+        {
+          "key": "tourist",
+          "label": "Tourist",
+          "overview": "For holidays, sightseeing and eligible personal visits.",
+          "eligibility": "Check whether your nationality, itinerary and planned length of stay require a visa, travel authorization or neither.",
+          "officialUrl": "https://evisa.imigrasi.go.id/",
+          "published": true,
+          "documents": ["Review the official visitor checklist against your itinerary.", "Confirm the personalized document checklist with the issuing authority before submitting anything."],
+          "steps": ["Confirm the relevant route with the official authority.", "Prepare the evidence on your personalized checklist.", "Follow official submission instructions and respond to any requests from the authority."],
+          "processingText": "",
+          "processingSource": "",
+          "verifiedAt": ""
+        }
+      ]
+    },
+    {
+      "name": "Sri Lanka",
+      "slug": "sri-lanka",
+      "code": "lk",
+      "geoId": "144",
+      "region": "Asia",
+      "latitude": 7.87,
+      "longitude": 80.77,
+      "image": "https://images.unsplash.com/photo-1656314945066-edca54a983ec?auto=format&fit=crop&w=900&h=1150&q=78",
+      "imageAlt": "Tea-covered hills in Ella, Sri Lanka",
+      "intro": "Journey through Sri Lanka's hill country, historic sites and palm-lined shores. Check the official visitor authorization guidance for your travel plans.",
+      "officialUrl": "https://eta.gov.lk/slvisa/",
+      "featured": true,
+      "published": true,
+      "visas": [
+        {
+          "key": "tourist",
+          "label": "Tourist",
+          "overview": "For holidays, sightseeing and eligible personal visits.",
+          "eligibility": "Check whether your nationality, itinerary and planned length of stay require a visa, travel authorization or neither.",
+          "officialUrl": "https://eta.gov.lk/slvisa/",
+          "published": true,
+          "documents": ["Review the official visitor checklist against your itinerary.", "Confirm the personalized document checklist with the issuing authority before submitting anything."],
+          "steps": ["Confirm the relevant route with the official authority.", "Prepare the evidence on your personalized checklist.", "Follow official submission instructions and respond to any requests from the authority."],
+          "processingText": "",
+          "processingSource": "",
+          "verifiedAt": ""
+        }
+      ]
+    },
+    {
+      "name": "Switzerland",
+      "slug": "switzerland",
+      "code": "ch",
+      "geoId": "756",
+      "region": "Europe",
+      "latitude": 46.82,
+      "longitude": 8.23,
+      "image": "https://images.unsplash.com/photo-1785920446499-88d55e8a32bd?auto=format&fit=crop&w=900&h=1150&q=78",
+      "imageAlt": "Matterhorn peak and alpine lake near Zermatt, Switzerland",
+      "intro": "Discover Switzerland's Alpine scenery, lakeside towns and scenic rail journeys. Begin with official Swiss visitor visa information.",
+      "officialUrl": "https://www.sem.admin.ch/sem/en/home/themen/einreise/visumantragsformular.html",
+      "featured": true,
+      "published": true,
+      "visas": [
+        {
+          "key": "tourist",
+          "label": "Tourist",
+          "overview": "For holidays, sightseeing and eligible personal visits.",
+          "eligibility": "Check whether your nationality, itinerary and planned length of stay require a visa, travel authorization or neither.",
+          "officialUrl": "https://www.sem.admin.ch/sem/en/home/themen/einreise/visumantragsformular.html",
+          "published": true,
+          "documents": ["Review the official visitor checklist against your itinerary.", "Confirm the personalized document checklist with the issuing authority before submitting anything."],
+          "steps": ["Confirm the relevant route with the official authority.", "Prepare the evidence on your personalized checklist.", "Follow official submission instructions and respond to any requests from the authority."],
+          "processingText": "",
+          "processingSource": "",
+          "verifiedAt": ""
+        }
+      ]
+    },
+    {
+      "name": "Italy",
+      "slug": "italy",
+      "code": "it",
+      "geoId": "380",
+      "region": "Europe",
+      "latitude": 41.87,
+      "longitude": 12.56,
+      "image": "https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=900&h=1150&q=78",
+      "imageAlt": "Colorful coastal villages along the Italian Riviera",
+      "intro": "From Rome's ancient landmarks to the Italian coast, explore the country's art, food and historic cities. Use official visa guidance to plan a visit.",
+      "officialUrl": "https://vistoperitalia.esteri.it/",
+      "featured": true,
+      "published": true,
+      "visas": [
+        {
+          "key": "tourist",
+          "label": "Tourist",
+          "overview": "For holidays, sightseeing and eligible personal visits.",
+          "eligibility": "Check whether your nationality, itinerary and planned length of stay require a visa, travel authorization or neither.",
+          "officialUrl": "https://vistoperitalia.esteri.it/",
+          "published": true,
+          "documents": ["Review the official visitor checklist against your itinerary.", "Confirm the personalized document checklist with the issuing authority before submitting anything."],
+          "steps": ["Confirm the relevant route with the official authority.", "Prepare the evidence on your personalized checklist.", "Follow official submission instructions and respond to any requests from the authority."],
+          "processingText": "",
+          "processingSource": "",
+          "verifiedAt": ""
+        }
+      ]
+    },
+    {
+      "name": "Greece",
+      "slug": "greece",
+      "code": "gr",
+      "geoId": "300",
+      "region": "Europe",
+      "latitude": 39.07,
+      "longitude": 21.82,
+      "image": "https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=900&h=1150&q=78",
+      "imageAlt": "Whitewashed Greek island buildings above the Aegean Sea",
+      "intro": "Explore Greece's island scenery, coastal villages and celebrated historic sites. Check official visitor visa information before arranging your trip.",
+      "officialUrl": "https://www.mfa.gr/en/services/visas/",
+      "featured": true,
+      "published": true,
+      "visas": [
+        {
+          "key": "tourist",
+          "label": "Tourist",
+          "overview": "For holidays, sightseeing and eligible personal visits.",
+          "eligibility": "Check whether your nationality, itinerary and planned length of stay require a visa, travel authorization or neither.",
+          "officialUrl": "https://www.mfa.gr/en/services/visas/",
+          "published": true,
+          "documents": ["Review the official visitor checklist against your itinerary.", "Confirm the personalized document checklist with the issuing authority before submitting anything."],
+          "steps": ["Confirm the relevant route with the official authority.", "Prepare the evidence on your personalized checklist.", "Follow official submission instructions and respond to any requests from the authority."],
+          "processingText": "",
+          "processingSource": "",
+          "verifiedAt": ""
+        }
+      ]
+    },
+    {
+      "name": "Norway",
+      "slug": "norway",
+      "code": "no",
+      "geoId": "578",
+      "region": "Europe",
+      "latitude": 60.47,
+      "longitude": 8.46,
+      "image": "https://images.unsplash.com/photo-1784814332199-7beda47987a7?auto=format&fit=crop&w=900&h=1150&q=78",
+      "imageAlt": "Fjord and mountain village in Lofoten, Norway",
+      "intro": "Take in Norway's dramatic fjords, mountain landscapes and northern coastal cities. Find current visitor guidance through the official immigration authority.",
+      "officialUrl": "https://www.udi.no/en/want-to-apply/visit-and-holiday/",
+      "featured": true,
+      "published": true,
+      "visas": [
+        {
+          "key": "tourist",
+          "label": "Tourist",
+          "overview": "For holidays, sightseeing and eligible personal visits.",
+          "eligibility": "Check whether your nationality, itinerary and planned length of stay require a visa, travel authorization or neither.",
+          "officialUrl": "https://www.udi.no/en/want-to-apply/visit-and-holiday/",
+          "published": true,
+          "documents": ["Review the official visitor checklist against your itinerary.", "Confirm the personalized document checklist with the issuing authority before submitting anything."],
+          "steps": ["Confirm the relevant route with the official authority.", "Prepare the evidence on your personalized checklist.", "Follow official submission instructions and respond to any requests from the authority."],
+          "processingText": "",
+          "processingSource": "",
+          "verifiedAt": ""
+        }
+      ]
+    },
+    {
+      "name": "United States",
+      "slug": "united-states",
+      "code": "us",
+      "geoId": "840",
+      "region": "North America",
+      "latitude": 39,
+      "longitude": -98,
+      "image": "/images/united-states.webp",
+      "imageAlt": "New York City skyline",
+      "intro": "Explore iconic city skylines, national parks and diverse cultures across the United States. Check official visitor visa guidance for your travel plans.",
+      "officialUrl": "https://travel.state.gov/content/travel/en/us-visas.html",
+      "featured": true,
+      "published": true,
+      "visas": [
+        {
+          "key": "tourist",
+          "label": "Tourist",
+          "overview": "For holidays, sightseeing and eligible personal visits.",
+          "eligibility": "Check whether your nationality, itinerary and planned length of stay require a visa, travel authorization or neither.",
+          "officialUrl": "https://travel.state.gov/content/travel/en/us-visas/tourism-visit.html",
+          "published": true,
+          "documents": [
+            "Review the official visitor checklist against your itinerary.",
+            "Confirm the personalized document checklist with the issuing authority before submitting anything."
+          ],
+          "steps": [
+            "Confirm the relevant route with the official authority.",
+            "Prepare the evidence on your personalized checklist.",
+            "Follow official submission instructions and respond to any requests from the authority."
+          ],
+          "processingText": "",
+          "processingSource": "",
+          "verifiedAt": ""
+        }
+      ]
+    }
+  ],
+  "site": {
+    "heroLead": "Your Journey",
+    "heroEmphasis": "Begins Here.",
+    "heroDescription": "Explore the world with confidence. Let us guide your tourist visa journey.",
+    "serviceDescription": "Plan a holiday or family visit with clear, destination-specific tourist visa guidance.",
+    "contactHeading": "Ready when you are.",
+    "contactDescription": "Tell us where you want to go. We will help you understand tourist visa guidance and prepare for the next step.",
+    "aboutOverview": "PRIME MERIDIAN OVERSEAS provides tourist visa guidance and application-preparation support for international travel.",
+    "aboutMission": "Help travellers approach tourist visa applications with clear guidance, careful preparation and reliable references to official requirements.",
+    "aboutVision": "Make tourist visa guidance clear, considered and accessible for travellers planning their next journey.",
+    "aboutApproach": "We begin with your destination, nationality, travel purpose and plans. We explain relevant official guidance and can help you prepare your application. Final requirements and decisions belong to the relevant authorities.",
+    "aboutWhyChoose": "A customer-first consultation focused on your trip, transparent next steps and guidance grounded in official sources. We do not promise visa approval.",
+    "contactEmail": "",
+    "contactPhone": "",
+    "whatsappNumber": "",
+    "officeAddress": "",
+    "businessHours": "",
+    "socialLinks": [],
+    "testimonials": [],
+    "faqs": [
+      {
+        "question": "What does PRIME MERIDIAN OVERSEAS help with?",
+        "answer": "We provide tourist visa guidance and help you review official document checklists and prepare your application. We do not issue visas or make decisions on applications."
+      },
+      {
+        "question": "Can you guarantee that my visa will be approved?",
+        "answer": "No. Only the relevant government authority can decide an application. Consultancy support does not guarantee approval or a particular outcome."
+      },
+      {
+        "question": "What should I prepare for my first consultation?",
+        "answer": "Have a destination, general tourist travel purpose and approximate travel dates in mind. Do not send passport numbers, passport scans or identity documents with an initial enquiry."
+      },
+      {
+        "question": "How can I track my application?",
+        "answer": "Sign in to the customer portal and enter your application reference. Updates reflect the consultancy workflow; official decisions come from the relevant authority."
+      },
+      {
+        "question": "Do requirements and processing times change?",
+        "answer": "Yes. Tourist visa requirements, fees and processing information may change. Always consult the relevant official authority for current information."
+      }
+    ]
+  }
+}
