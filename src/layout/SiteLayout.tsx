@@ -32,7 +32,7 @@ export default function SiteLayout({ replayIntro }: { replayIntro: () => void })
   const [open, setOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
   const { pathname } = useLocation();
-  const { catalog, error: catalogError, refresh } = useCatalog();
+  const { catalog } = useCatalog();
   const wa = whatsappLink(catalog.channels?.whatsapp, `Hello ${BRAND}, I would like to discuss a tourist visa consultation.`);
   useEffect(() => { setOpen(false); }, [pathname]);
   useEffect(() => {
@@ -55,10 +55,6 @@ export default function SiteLayout({ replayIntro }: { replayIntro: () => void })
         <button ref={menuButton} type="button" className="icon-button menu-toggle" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="primary-nav" aria-label={open ? 'Close menu' : 'Open menu'}>{open ? <X/> : <Menu/>}</button>
       </div>
     </header>
-    {catalogError && <div className="shell catalog-status">
-      <p className="notice error" role="alert">{catalogError}</p>
-      <button type="button" className="button button-outline" onClick={() => void refresh()}>Retry connection</button>
-    </div>}
     <main id="main-content" tabIndex={-1}><Suspense fallback={<Loading/>}><Outlet/></Suspense></main>
     <footer className="site-footer">
       <div className="shell">
