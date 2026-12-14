@@ -1,5 +1,6 @@
 import { rateLimit } from 'express-rate-limit';
 import { z } from 'zod';
+import { isAllowedOrigin } from '../config/env.js';
 
 export class HttpError extends Error {
   constructor(status, message) { super(message); this.status = status; }
@@ -26,7 +27,7 @@ export function rejectUntrustedOrigin(config) {
   return (req, _res, next) => {
     if (['GET', 'HEAD', 'OPTIONS'].includes(req.method)) return next();
     const origin = req.get('origin');
-    if ((origin && !config.origins.has(origin)) || (!origin && req.get('sec-fetch-site') === 'cross-site'))
+    if ((origin && !isAllowedOrigin(config, origin)) || (!origin && req.get('sec-fetch-site') === 'cross-site'))
       return next(new HttpError(403, 'This request origin is not authorized.'));
     next();
   };

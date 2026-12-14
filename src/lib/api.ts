@@ -1,6 +1,11 @@
 import axios from 'axios';
 
-export const api = axios.create({ baseURL: import.meta.env.VITE_API_URL || '/api', withCredentials: true, timeout: 18000 });
+const configuredApiUrl = import.meta.env.VITE_API_URL?.trim().replace(/\/+$/, '');
+const apiBaseUrl = configuredApiUrl
+  ? /\/api$/i.test(configuredApiUrl) ? configuredApiUrl : `${configuredApiUrl}/api`
+  : '/api';
+
+export const api = axios.create({ baseURL: apiBaseUrl, withCredentials: true, timeout: 18000 });
 
 export function apiError(error: unknown, fallback = 'This service is temporarily unavailable. Please try again later.') {
   if (axios.isAxiosError(error)) {

@@ -12,9 +12,13 @@ services:
         value: 22.19.0
       - key: TRUST_PROXY_HOPS
         value: "1"
+      - key: COOKIE_SAME_SITE
+        value: none
       - key: MONGODB_URI
         sync: false
       - key: FRONTEND_URL
+        sync: false
+      - key: CORS_ORIGINS
         sync: false
       - key: JWT_SECRET
         generateValue: true

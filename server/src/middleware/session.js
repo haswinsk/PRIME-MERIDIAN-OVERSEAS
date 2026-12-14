@@ -6,7 +6,7 @@ const ttl = 60 * 60 * 3;
 const issuer = 'prime-meridian-overseas';
 const audience = 'meridian-customer-workspace';
 const name = config => config.cookieSecure ? '__Host-meridian-session' : 'meridian-session';
-const flags = config => ({ httpOnly: true, secure: config.cookieSecure, sameSite: 'lax', path: '/' });
+const flags = config => ({ httpOnly: true, secure: config.cookieSecure, sameSite: config.cookieSameSite, path: '/' });
 
 export function clearSession(res, config) { res.clearCookie(name(config), flags(config)); }
 

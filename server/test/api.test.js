@@ -6,7 +6,8 @@ import bcrypt from 'bcrypt';
 import mongoose from 'mongoose';
 import request from 'supertest';
 import { createApp } from '../src/app.js';
-import { loadConfig } from '../src/config/env.js';
+import { isAllowedOrigin, loadConfig } from '../src/config/env.js';
+import { issueSession } from '../src/middleware/session.js';
 import { Application, Country, Enquiry, Site, User } from '../src/models/index.js';
 import { currentHomepage, initialCatalog, publicCountry, retiredCountrySlugs } from '../src/routes/public.js';
 import { customerApplication } from '../src/services/records.js';
@@ -63,6 +64,31 @@ test('configuration, input contracts and private object signature', async () => 
   assert.match(url.searchParams.get('response-content-disposition'), /^attachment/);
 });
 
+test('production Vercel origins and cross-site session cookies are configured safely', () => {
+  const productionConfig = loadConfig({
+    ...env,
+    NODE_ENV: 'production',
+    FRONTEND_URL: 'https://prime-meridian-overseas.vercel.app',
+    BCRYPT_COST: '12',
+  });
+  const previewOrigin = 'https://prime-meridian-overseas-fuk52j1ft-skhaswin-3769s-projects.vercel.app';
+  assert.equal(isAllowedOrigin(productionConfig, 'https://prime-meridian-overseas.vercel.app'), true);
+  assert.equal(isAllowedOrigin(productionConfig, previewOrigin), true);
+  assert.equal(isAllowedOrigin(productionConfig, 'https://prime-meridian-overseas-fuk52j1ft-attacker.vercel.app'), false);
+  assert.equal(productionConfig.cookieSecure, true);
+  assert.equal(productionConfig.cookieSameSite, 'none');
+  assert.throws(() => loadConfig({ ...env, COOKIE_SAME_SITE: 'none' }), /Secure/);
+
+  let cookieOptions;
+  issueSession({ cookie: (_name, _token, options) => { cookieOptions = options; } }, {
+    _id: new mongoose.Types.ObjectId(), tokenVersion: 0,
+  }, productionConfig);
+  assert.equal(cookieOptions.httpOnly, true);
+  assert.equal(cookieOptions.secure, true);
+  assert.equal(cookieOptions.sameSite, 'none');
+  assert.equal(cookieOptions.path, '/');
+});
+
 test('the cinematic example documents exactly thirteen frames in the supplied order', async () => {
   const example = JSON.parse(await readFile(new URL('../../public/intro/manifest.example.json', import.meta.url), 'utf8'));
   assert.deepEqual(example.frames.map(frame => frame.id), ['passport-cover','open-passport-airplane','airplane-toward-earth','cabin-window','earth-in-space','great-wall-of-china','petra','colosseum','chichen-itza','machu-picchu','taj-mahal','christ-the-redeemer','final-global-journey']);
@@ -81,9 +107,18 @@ test('requests from an untrusted origin or without a session are rejected', asyn
   await agent.post('/api/public/enquiries').set('Sec-Fetch-Site', 'cross-site').send(sample).expect(403);
   await agent.post('/api/auth/forgot-password').send({ email: sample.email }).expect(503);
   await agent.post('/api/auth/register').send({ name: 'An account', email: sample.email, password: 'only-for-this-test', role: 'admin' }).expect(422);
-  const preflight = await agent.options('/api/public/enquiries').set('Origin', env.FRONTEND_URL).set('Access-Control-Request-Method', 'POST').expect(204);
-  assert.equal(preflight.headers['access-control-allow-origin'], env.FRONTEND_URL);
+  const previewOrigin = 'https://prime-meridian-overseas-fuk52j1ft-skhaswin-3769s-projects.vercel.app';
+  const preflight = await agent.options('/api/auth/login')
+    .set('Origin', previewOrigin)
+    .set('Access-Control-Request-Method', 'POST')
+    .set('Access-Control-Request-Headers', 'content-type,authorization')
+    .expect(204);
+  assert.equal(preflight.headers['access-control-allow-origin'], previewOrigin);
   assert.equal(preflight.headers['access-control-allow-credentials'], 'true');
+  assert.match(preflight.headers['access-control-allow-headers'], /content-type/i);
+  assert.match(preflight.headers['access-control-allow-headers'], /authorization/i);
+  await agent.post('/api/auth/login').set('Origin', previewOrigin).send({}).expect(422);
+  await agent.post('/api/auth/login').set('Origin', 'https://prime-meridian-overseas-fuk52j1ft-attacker.vercel.app').send({}).expect(403);
   const offline = await createApp({ config, databaseReady: () => false });
   await request(offline).get('/api/health').expect(503);
   await request(offline).post('/api/public/enquiries').send(sample).expect(503);
