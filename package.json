@@ -4,6 +4,7 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
+    "start": "node server/src/server.js",
     "dev": "vite --config vite.site.config.ts",
     "build": "vite build --config vite.site.config.ts",
     "preview": "vite preview --config vite.site.config.ts",
