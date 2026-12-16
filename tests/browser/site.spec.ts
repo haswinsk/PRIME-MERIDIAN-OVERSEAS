@@ -358,6 +358,34 @@ test('mobile navigation, travel-book selection, and missing-sequence behavior', 
   await expect(page.getByRole('dialog')).not.toBeVisible();
 });
 
+test('signed-in header shows the account name and supports logout on desktop and mobile', async ({ page }) => {
+  let authenticated = true;
+  await page.route('**/auth/session', route => authenticated
+    ? route.fulfill({ status: 200, json: { _id: '64b000000000000000000001', name: 'Jordan Traveler', email: 'jordan@example.com', role: 'customer', active: true } })
+    : route.fulfill({ status: 401, json: { message: 'Sign in to continue.' } }));
+  await page.route('**/auth/logout', route => {
+    authenticated = false;
+    return route.fulfill({ status: 204 });
+  });
+  await page.goto('/');
+  const header = page.getByRole('banner');
+  await expect(header.getByRole('link', { name: 'Jordan Traveler' })).toBeVisible();
+  await expect(header.getByRole('button', { name: 'Log out' })).toBeVisible();
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.getByRole('button', { name: 'Open menu' }).click();
+  const navigation = page.getByRole('navigation', { name: 'Main navigation' });
+  await expect(navigation.getByRole('link', { name: 'Jordan Traveler' })).toBeVisible();
+  await expect(navigation.getByRole('button', { name: 'Log out' })).toBeVisible();
+  await navigation.getByRole('button', { name: 'Log out' }).click();
+
+  await expect(page).toHaveURL('/');
+  await expect(page.getByRole('button', { name: 'Open menu' })).toBeVisible();
+  await page.getByRole('button', { name: 'Open menu' }).click();
+  await expect(navigation.getByRole('link', { name: 'Login' })).toBeVisible();
+  await expect(navigation.getByRole('link', { name: 'Jordan Traveler' })).toHaveCount(0);
+});
+
 test('form validation, accessible globe fallback, and reduced motion', async ({ page }) => {
   await page.addInitScript(() => {
     const getContext = HTMLCanvasElement.prototype.getContext;

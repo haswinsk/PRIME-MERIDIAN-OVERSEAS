@@ -1,10 +1,11 @@
 import { Suspense, useEffect, useRef, useState } from 'react';
-import { ArrowUp, ArrowUpRight, LogIn, Menu, Play, ScanLine, X } from 'lucide-react';
-import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
+import { ArrowUp, ArrowUpRight, LogIn, LogOut, Menu, Play, ScanLine, UserRound, X } from 'lucide-react';
+import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import Brand from '@/components/Brand';
 import { Loading } from '@/components/UI';
 import { useCatalog } from '@/context/CatalogContext';
-import { whatsappLink } from '@/lib/api';
+import { useSession } from '@/context/SessionContext';
+import { apiError, whatsappLink } from '@/lib/api';
 import { BRAND, DISCLAIMER } from '@/lib/types';
 import './layout.css';
 
@@ -32,15 +33,35 @@ export default function SiteLayout({ replayIntro }: { replayIntro: () => void })
   const [open, setOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
   const { pathname } = useLocation();
+  const navigate = useNavigate();
   const { catalog } = useCatalog();
+  const { user, status, refresh, signOut } = useSession();
+  const [signingOut, setSigningOut] = useState(false);
+  const [signOutError, setSignOutError] = useState('');
   const wa = whatsappLink(catalog.channels?.whatsapp, `Hello ${BRAND}, I would like to discuss a tourist visa consultation.`);
+  const accountPath = user?.role === 'admin' ? '/admin' : '/portal';
   useEffect(() => { setOpen(false); }, [pathname]);
+  useEffect(() => { if (status === 'idle') void refresh(); }, [status, refresh]);
   useEffect(() => {
     if (!open) return;
     const escape = (event: KeyboardEvent) => { if (event.key === 'Escape') { setOpen(false); menuButton.current?.focus(); } };
     window.addEventListener('keydown', escape);
     return () => window.removeEventListener('keydown', escape);
   }, [open]);
+  async function logout() {
+    if (signingOut) return;
+    setSigningOut(true);
+    setSignOutError('');
+    try {
+      await signOut();
+      setOpen(false);
+      navigate('/', { replace: true });
+    } catch (problem) {
+      setSignOutError(apiError(problem, 'We could not sign you out. Please try again.'));
+    } finally {
+      setSigningOut(false);
+    }
+  }
   return <>
     <RouteEffects/>
     <a className="skip-link" href="#main-content">Skip to content</a>
@@ -50,14 +71,21 @@ export default function SiteLayout({ replayIntro }: { replayIntro: () => void })
         <nav className={`primary-nav${open ? ' is-open' : ''}`} id="primary-nav" aria-label="Main navigation">
           {links.map(([to, label]) => <NavLink key={to} to={to} end={to === '/'} onClick={() => setOpen(false)}>{label}</NavLink>)}
           <Link className="mobile-track" to="/track" onClick={() => setOpen(false)}><ScanLine size={16}/> Track Application</Link>
-          <Link className="mobile-login" to="/login" onClick={() => setOpen(false)}><LogIn size={16}/> Login</Link>
+          {user ? <>
+            <Link className="mobile-login" to={accountPath} onClick={() => setOpen(false)}><UserRound size={16} aria-hidden="true"/> {user.name}</Link>
+            <button className="mobile-logout" type="button" disabled={signingOut} onClick={() => void logout()}><LogOut size={16} aria-hidden="true"/> {signingOut ? 'Signing out...' : 'Log out'}</button>
+          </> : <Link className="mobile-login" to="/login" onClick={() => setOpen(false)}><LogIn size={16} aria-hidden="true"/> Login</Link>}
         </nav>
         <div className="header-actions">
           <Link className="button button-outline track-link" to="/track"><ScanLine aria-hidden="true"/> Track Application</Link>
-          <Link className="button button-gold login-link" to="/login"><LogIn aria-hidden="true"/> Login</Link>
+          {user ? <>
+            <Link className="button button-gold account-link" to={accountPath} title={user.name}><UserRound aria-hidden="true"/><span>{user.name}</span></Link>
+            <button className="button button-outline logout-link" type="button" disabled={signingOut} onClick={() => void logout()}><LogOut aria-hidden="true"/>{signingOut ? 'Signing out...' : 'Log out'}</button>
+          </> : <Link className="button button-gold login-link" to="/login"><LogIn aria-hidden="true"/> Login</Link>}
         </div>
         <button ref={menuButton} type="button" className="icon-button menu-toggle" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="primary-nav" aria-label={open ? 'Close menu' : 'Open menu'}>{open ? <X/> : <Menu/>}</button>
       </div>
+      {signOutError && <p className="header-auth-error" role="alert">{signOutError}</p>}
     </header>
     <main id="main-content" tabIndex={-1}><Suspense fallback={<Loading/>}><Outlet/></Suspense></main>
     <footer className="site-footer">
