@@ -59,7 +59,7 @@ export function publicRoutes(config, mail) {
     });
   });
 
-  router.post('/enquiries', limiter(8, 60 * 60_000), readSession(config, null, false), async (req, res) => {
+  router.post('/enquiries', limiter(8, 60 * 60_000), readSession(config, 'customer'), async (req, res) => {
     const { consent, website, ...input } = parse(enquiryInput, req.body);
     if (website) throw new HttpError(422, 'Unable to submit this enquiry.');
     if (retiredCountrySlugs.includes(input.destinationCountry)) throw new HttpError(422, 'Choose a published destination with tourist visa guidance, or select Other / not sure.');

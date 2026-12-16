@@ -331,6 +331,8 @@ test('mobile navigation, travel-book selection, and missing-sequence behavior', 
   await expect(page.getByRole('heading', { name: 'Your Journey Begins Here.' })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.getByRole('button', { name: 'Open menu' }).click();
+  await expect(page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Track Application' })).toBeVisible();
+  await expect(page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Login' })).toBeVisible();
   await page.getByRole('link', { name: 'Explore Countries', exact: true }).click();
   await expect(page).toHaveURL(/\/countries$/);
   const coverHeight = await page.locator('.travel-book-cover').evaluate(element => element.getBoundingClientRect().height);
@@ -382,6 +384,125 @@ test('form validation, accessible globe fallback, and reduced motion', async ({ 
   await expect(page.getByLabel('Destination country')).toHaveAttribute('aria-invalid', 'true');
 });
 
+async function completeEnquiry(page: import('@playwright/test').Page) {
+  await page.getByLabel('Full name').fill('Jordan Traveler');
+  await page.getByLabel('Email address').fill('jordan@example.com');
+  await page.getByLabel('Mobile number (with country code)').fill('+14165550123');
+  await page.getByLabel('Nationality').fill('Canadian');
+  await page.getByLabel('Current country').fill('Canada');
+  await page.getByLabel('Destination country').selectOption('canada');
+  await page.getByLabel('Travel purpose').selectOption('Holiday or family visit');
+  await page.getByLabel('Message (optional)').fill('Please help with my summer trip.');
+  await page.getByRole('checkbox').check();
+}
+
+test('guest enquiry requires login, retains the draft, and submits after authentication', async ({ page }) => {
+  let enquiryBody: Record<string, unknown> | undefined;
+  await page.route('**/auth/session', route => route.fulfill({ status: 401, json: { message: 'Sign in to continue.' } }));
+  await page.route('**/auth/login', route => route.fulfill({
+    status: 200,
+    json: { _id: '64b000000000000000000001', name: 'Jordan Traveler', email: 'jordan@example.com', role: 'customer', active: true },
+  }));
+  await page.route('**/public/enquiries', async route => {
+    enquiryBody = route.request().postDataJSON();
+    await route.fulfill({ status: 201, json: { reference: 'PMO-E-0123456789ABCDEF' } });
+  });
+  await page.goto('/contact');
+  await completeEnquiry(page);
+  await page.getByRole('button', { name: 'Send Enquiry' }).click();
+
+  const dialog = page.getByRole('dialog', { name: /welcome back/i });
+  await expect(dialog).toBeVisible();
+  const centerOffset = await dialog.evaluate(element => {
+    const bounds = element.getBoundingClientRect();
+    return {
+      x: Math.abs(bounds.left + bounds.width / 2 - window.innerWidth / 2),
+      y: Math.abs(bounds.top + bounds.height / 2 - window.innerHeight / 2),
+    };
+  });
+  expect(centerOffset.x).toBeLessThanOrEqual(1);
+  expect(centerOffset.y).toBeLessThanOrEqual(1);
+  await page.setViewportSize({ width: 390, height: 844 });
+  const mobileCenterOffset = await dialog.evaluate(element => {
+    const bounds = element.getBoundingClientRect();
+    return {
+      x: Math.abs(bounds.left + bounds.width / 2 - window.innerWidth / 2),
+      y: Math.abs(bounds.top + bounds.height / 2 - window.innerHeight / 2),
+    };
+  });
+  expect(mobileCenterOffset.x).toBeLessThanOrEqual(1);
+  expect(mobileCenterOffset.y).toBeLessThanOrEqual(1);
+  await expect(dialog.getByText('Please log in to continue submitting your enquiry.')).toBeVisible();
+  await expect(page.getByLabel('Message (optional)')).toHaveValue('Please help with my summer trip.');
+  await expect(dialog.getByRole('link', { name: 'Forgot password?' })).toBeVisible();
+  await dialog.getByLabel('Email address').fill('jordan@example.com');
+  await dialog.getByLabel('Password').fill('customer-password');
+  await dialog.getByRole('button', { name: 'Sign in' }).click();
+
+  await expect(dialog).toBeHidden();
+  await expect(page.getByText("You're logged in. Your enquiry details are ready for submission.")).toBeVisible();
+  await expect(page.getByLabel('Full name')).toHaveValue('Jordan Traveler');
+  await expect(page.getByLabel('Message (optional)')).toHaveValue('Please help with my summer trip.');
+  expect(enquiryBody).toBeUndefined();
+  await page.getByRole('button', { name: 'Send Enquiry' }).click();
+  await expect(page.getByText('PMO-E-0123456789ABCDEF')).toBeVisible();
+  expect(enquiryBody).toMatchObject({ fullName: 'Jordan Traveler', email: 'jordan@example.com', message: 'Please help with my summer trip.' });
+  expect(await page.evaluate(() => sessionStorage.getItem('pmo-enquiry-draft'))).toBeNull();
+});
+
+test('failed login and closing the enquiry login dialog keep the saved draft through refresh', async ({ page }) => {
+  await page.route('**/auth/session', route => route.fulfill({ status: 401, json: { message: 'Sign in to continue.' } }));
+  await page.route('**/auth/login', route => route.fulfill({ status: 401, json: { message: 'The email or password is incorrect.' } }));
+  await page.goto('/contact');
+  await completeEnquiry(page);
+  await page.getByRole('button', { name: 'Send Enquiry' }).click();
+  const dialog = page.getByRole('dialog', { name: /welcome back/i });
+  await expect(dialog).toBeVisible();
+  await dialog.getByLabel('Email address').fill('jordan@example.com');
+  await dialog.getByLabel('Password').fill('incorrect-password');
+  await dialog.getByRole('button', { name: 'Sign in' }).click();
+  await expect(dialog.getByRole('alert')).toContainText('incorrect');
+  await expect(page.getByLabel('Message (optional)')).toHaveValue('Please help with my summer trip.');
+  await dialog.getByRole('button', { name: 'Close sign-in dialog' }).click();
+  await expect(dialog).toBeHidden();
+  await page.reload();
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+  await expect(page.getByLabel('Full name')).toHaveValue('Jordan Traveler');
+  await expect(page.getByLabel('Message (optional)')).toHaveValue('Please help with my summer trip.');
+  await page.getByRole('button', { name: 'Send Enquiry' }).click();
+  await expect(page.getByRole('dialog', { name: /welcome back/i })).toBeVisible();
+  await expect(page.getByLabel('Full name')).toHaveValue('Jordan Traveler');
+  await expect(page.getByLabel('Message (optional)')).toHaveValue('Please help with my summer trip.');
+  await page.reload();
+  await expect(page.getByRole('dialog', { name: /welcome back/i })).toBeVisible();
+  await expect(page.getByLabel('Message (optional)')).toHaveValue('Please help with my summer trip.');
+  await page.getByRole('dialog').getByRole('button', { name: 'Close sign-in dialog' }).click();
+  await expect(page.getByLabel('Message (optional)')).toHaveValue('Please help with my summer trip.');
+});
+
+test('authenticated customer can submit an enquiry without a login dialog', async ({ page }) => {
+  let submissions = 0;
+  await page.route('**/auth/session', route => route.fulfill({
+    status: 200,
+    json: { _id: '64b000000000000000000001', name: 'Jordan Traveler', email: 'jordan@example.com', role: 'customer', active: true },
+  }));
+  await page.route('**/public/enquiries', route => {
+    submissions++;
+    return route.fulfill(submissions === 1
+      ? { status: 503, json: { message: 'Please retry.' } }
+      : { status: 201, json: { reference: 'PMO-E-0123456789ABCDEF' } });
+  });
+  await page.goto('/contact');
+  await completeEnquiry(page);
+  await page.getByRole('button', { name: 'Send Enquiry' }).click();
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+  await expect(page.getByRole('alert')).toContainText('Please retry.');
+  await expect(page.getByLabel('Message (optional)')).toHaveValue('Please help with my summer trip.');
+  await page.getByRole('button', { name: 'Send Enquiry' }).click();
+  await expect(page.getByText('PMO-E-0123456789ABCDEF')).toBeVisible();
+  expect(submissions).toBe(2);
+});
+
 test('consultation form stays within the viewport and pages expose route metadata', async ({ page }) => {
   await page.goto('/contact');
   for (const [width, height] of [[320,740],[375,812],[390,844],[430,932],[768,1024],[1024,768],[1366,768],[1440,900],[1920,1080]]) {
@@ -397,6 +518,14 @@ test('consultation form stays within the viewport and pages expose route metadat
     expect(buttonBox!.x + buttonBox!.width).toBeLessThanOrEqual(width);
     expect(buttonBox!.height).toBeGreaterThanOrEqual(44);
   }
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  const trackButton = await page.locator('.track-link').boundingBox();
+  const loginButton = await page.locator('.login-link').boundingBox();
+  expect(trackButton).not.toBeNull();
+  expect(loginButton).not.toBeNull();
+  expect(Math.abs(trackButton!.y - loginButton!.y)).toBeLessThan(2);
+  expect(trackButton!.x + trackButton!.width).toBeLessThan(loginButton!.x);
   await page.goto('/about');
   await expect(page).toHaveTitle(/About Us \| PRIME MERIDIAN OVERSEAS/);
   await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /PRIME MERIDIAN OVERSEAS provides tourist visa guidance/);

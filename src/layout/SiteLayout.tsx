@@ -1,5 +1,5 @@
 import { Suspense, useEffect, useRef, useState } from 'react';
-import { ArrowUp, ArrowUpRight, Menu, Play, ScanLine, X } from 'lucide-react';
+import { ArrowUp, ArrowUpRight, LogIn, Menu, Play, ScanLine, X } from 'lucide-react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import Brand from '@/components/Brand';
 import { Loading } from '@/components/UI';
@@ -50,8 +50,12 @@ export default function SiteLayout({ replayIntro }: { replayIntro: () => void })
         <nav className={`primary-nav${open ? ' is-open' : ''}`} id="primary-nav" aria-label="Main navigation">
           {links.map(([to, label]) => <NavLink key={to} to={to} end={to === '/'} onClick={() => setOpen(false)}>{label}</NavLink>)}
           <Link className="mobile-track" to="/track" onClick={() => setOpen(false)}><ScanLine size={16}/> Track Application</Link>
+          <Link className="mobile-login" to="/login" onClick={() => setOpen(false)}><LogIn size={16}/> Login</Link>
         </nav>
-        <Link className="button button-outline track-link" to="/track"><ScanLine aria-hidden="true"/> Track Application</Link>
+        <div className="header-actions">
+          <Link className="button button-outline track-link" to="/track"><ScanLine aria-hidden="true"/> Track Application</Link>
+          <Link className="button button-gold login-link" to="/login"><LogIn aria-hidden="true"/> Login</Link>
+        </div>
         <button ref={menuButton} type="button" className="icon-button menu-toggle" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="primary-nav" aria-label={open ? 'Close menu' : 'Open menu'}>{open ? <X/> : <Menu/>}</button>
       </div>
     </header>
